@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Models (large files)
+models/llm/
+models/finetune/
+models/embeddings/
+models/tokenizer/
+
+# Vector database
+vector_db/
+
+# Data (user-specific)
+data/raw_pdfs/
+data/extracted_text/
+data/training_data/
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+
+# Large model artifacts / cache
+kaggle_trained_model/
+embeddings/
+

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Study RAG System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1> College Study RAG System</h1>
+            <p>Custom LLM with Retrieval-Augmented Generation</p>
+        </header>
+
+        <main>
+            <div id="chat-container">
+                <div id="chat-messages"></div>
+                <div class="input-container">
+                    <form id="chat-form">
+                    <textarea id="chat-input" placeholder="Ask a question about your study materials..."
+                        autocomplete="off" required name="message"></textarea>
+                    <button type="submit" id="send-btn">Send</button>
+                </form>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <h3>⚙️ Settings</h3>
+
+                <div id="custom-settings-group">
+                    <div class="setting-group">
+                        <label for="top-k">Sources (Top-K):</label>
+                        <input type="range" id="top-k" min="1" max="10" value="5" name="top_k">
+                        <span id="top-k-value">5</span>
+                    </div>
+                    <div class="setting-group">
+                        <label for="temperature">Temperature:</label>
+                        <input type="range" id="temperature" min="0.1" max="2.0" step="0.1" value="0.7" name="temperature">
+                        <span id="temperature-value">0.7</span>
+                    </div>
+                </div>
+
+                <div id="ollama-model-group" style="display: none;">
+                    <div class="setting-group">
+                        <label for="ollama-model">Ollama Model:</label>
+                        <input type="text" id="ollama-model" value="llama3" placeholder="llama3" name="ollama_model">
+                    </div>
+                </div>
+
+                <div class="setting-group">
+                    <label for="model-provider">Model:</label>
+                    <select id="model-provider">
+                        <option value="local">Local Model</option>
+                        <option value="ollama">Ollama</option>
+                    </select>
+                </div>
+
+                <button id="clear-chat">Clear Chat</button>
+            </div>
+        </main>
+
+        <footer>
+            <div id="status-bar">
+                <span id="connection-status">● Disconnected</span>
+                <span id="stats-info"></span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
